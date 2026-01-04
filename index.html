@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORDMYSTERIET - Ett Ordpusselspel</title>
+    <meta name="description" content="Gissa det hemliga ordet med så få ledtrådar som möjligt. Ett underhållande svenskt ordspel.">
+    <meta name="theme-color" content="#0a0b0f">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Confetti container -->
+        <div id="confetti-container"></div>
+
+        <!-- MENU SCREEN -->
+        <div id="menu-screen" class="screen menu-screen active">
+            <div class="game-logo">
+                <h1 class="game-title">ORDMYSTERIET</h1>
+                <p class="game-subtitle">Hur få ledtrådar behöver du?</p>
+            </div>
+
+            <div class="menu-stats">
+                <div class="menu-stat">
+                    <span class="menu-stat-icon">🔥</span>
+                    <span class="menu-stat-value" id="menu-streak">0</span>
+                    <span class="menu-stat-label">Streak</span>
+                </div>
+                <div class="menu-stat">
+                    <span class="menu-stat-icon">⭐</span>
+                    <span class="menu-stat-value" id="menu-points">0</span>
+                    <span class="menu-stat-label">Poäng</span>
+                </div>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="btn-play" class="btn btn-primary btn-menu">
+                    <span class="btn-title">Spela</span>
+                    <span class="btn-subtitle">Slumpmässigt ord</span>
+                </button>
+
+                <button id="btn-daily" class="btn btn-secondary btn-menu">
+                    <span class="btn-title">🌅 Dagens Utmaning</span>
+                    <span class="btn-subtitle">Samma ord för alla</span>
+                </button>
+
+                <button id="btn-categories" class="btn btn-secondary btn-menu">
+                    <span class="btn-title">📚 Kategorier</span>
+                    <span class="btn-subtitle">Välj ämne</span>
+                </button>
+
+                <button id="btn-stats" class="btn btn-secondary btn-menu">
+                    <span class="btn-title">📊 Statistik</span>
+                    <span class="btn-subtitle">Din spelhistorik</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="screen game-screen">
+            <div class="game-header">
+                <span id="game-mode-indicator" class="game-mode-indicator">Slumpmässigt</span>
+                <div class="category-badge">
+                    <span class="category-label">Kategori:</span>
+                    <span id="current-category" class="category-name">Djur</span>
+                </div>
+            </div>
+
+            <div class="clue-section">
+                <div class="clue-header">
+                    <div class="clue-counter">
+                        <div class="clue-dot active"></div>
+                        <div class="clue-dot"></div>
+                        <div class="clue-dot"></div>
+                        <div class="clue-dot"></div>
+                        <div class="clue-dot"></div>
+                    </div>
+                    <div class="points-indicator">
+                        <span class="points-label">Poäng:</span>
+                        <span id="points-potential" class="points-value points-5">5</span>
+                    </div>
+                </div>
+
+                <div id="clue-container">
+                    <p id="current-clue">"Laddar ledtråd..."</p>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <div class="guess-input-wrapper">
+                    <input
+                        type="text"
+                        id="guess-input"
+                        placeholder="Skriv ditt svar..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <span id="guess-feedback"></span>
+                </div>
+            </div>
+
+            <div class="game-buttons">
+                <button id="btn-guess" class="btn btn-primary btn-game">
+                    Gissa
+                </button>
+                <button id="btn-next-clue" class="btn btn-secondary btn-game">
+                    Nästa ledtråd
+                </button>
+                <button id="btn-give-up" class="btn btn-game">
+                    Ge upp
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="screen result-screen">
+            <div class="result-card">
+                <div class="result-word-reveal">
+                    <p class="result-label">Ordet var</p>
+                    <h2 id="result-word">ELEFANT</h2>
+                </div>
+
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <div id="result-points" class="result-stat-value">+5</div>
+                        <div class="result-stat-label">Poäng</div>
+                    </div>
+                    <div class="result-stat">
+                        <div id="result-clues-used" class="result-stat-value">1</div>
+                        <div class="result-stat-label">Ledtrådar</div>
+                    </div>
+                    <div class="result-stat">
+                        <div id="result-streak" class="result-stat-value">3</div>
+                        <div class="result-stat-label">Streak</div>
+                    </div>
+                    <div class="result-stat">
+                        <div id="result-total" class="result-stat-value">15</div>
+                        <div class="result-stat-label">Totalt</div>
+                    </div>
+                </div>
+
+                <div id="result-bonus">+2 streak bonus!</div>
+
+                <div class="result-buttons">
+                    <button id="btn-play-again" class="btn btn-primary">
+                        Spela igen
+                    </button>
+                    <button id="btn-back-menu" class="btn btn-secondary">
+                        Tillbaka till menyn
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS SCREEN -->
+        <div id="stats-screen" class="screen stats-screen">
+            <div class="screen-header">
+                <button class="btn-back">←</button>
+                <h2 class="screen-title">Statistik</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div id="stat-games" class="stat-value">0</div>
+                    <div class="stat-label">Spelade</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-wins" class="stat-value">0</div>
+                    <div class="stat-label">Vunna</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-winrate" class="stat-value">0%</div>
+                    <div class="stat-label">Vinstprocent</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-points" class="stat-value">0</div>
+                    <div class="stat-label">Totalpoäng</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-streak" class="stat-value">0</div>
+                    <div class="stat-label">Nuvarande streak</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-best-streak" class="stat-value">0</div>
+                    <div class="stat-label">Bästa streak</div>
+                </div>
+            </div>
+
+            <div class="highscore-section">
+                <h3 class="highscore-title">🏆 Topplista</h3>
+                <div id="highscore-list">
+                    <p class="no-scores">Inga highscores ännu</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES SCREEN -->
+        <div id="categories-screen" class="screen categories-screen">
+            <div class="screen-header">
+                <button class="btn-back">←</button>
+                <h2 class="screen-title">Välj Kategori</h2>
+            </div>
+
+            <div id="category-list">
+                <!-- Fylls i dynamiskt -->
+            </div>
+        </div>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
